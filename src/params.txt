@@ -1,0 +1,24 @@
+# ----- Globais -----
+random_limit=2000
+pregen=false
+a=1103515245
+c=12345
+m=2147483648
+seed=42
+
+start_queue=Q1
+start_time=0.0
+arrival_range=1,4
+
+# ----- Filas -----
+queue Q1:
+servers=2
+max_queue_size=3
+departure_range=3,4
+out=Q2:1.0
+
+queue Q2:
+servers=1
+max_queue_size=5
+departure_range=2,3
+out=EXIT:1.0
