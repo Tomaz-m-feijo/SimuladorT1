@@ -1,24 +1,38 @@
-# ----- Globais -----
-random_limit=2000
-pregen=false
-a=1103515245
-c=12345
-m=2147483648
-seed=42
+# ============================================
+# Parâmetros Globais da Simulação
+# ============================================
+random_limit = 100000
+start_time = 2.0
+start_queue = Fila1
+arrival_range = 2, 4
 
-start_queue=Q1
-start_time=0.0
-arrival_range=1,4
+# Parâmetros para o Gerador Congruencial Linear (se pregen=false)
+a = 1664525
+c = 1013904223
+m = 4294967296
+seed = 1
 
-# ----- Filas -----
-queue Q1:
-servers=2
-max_queue_size=3
-departure_range=3,4
-out=Q2:1.0
+# ============================================
+# Definição das Filas
+# ============================================
 
-queue Q2:
-servers=1
-max_queue_size=5
-departure_range=2,3
-out=EXIT:1.0
+# Fila 1: G/G/1
+queue Fila1:
+    servers = 1
+    max_queue_size = inf
+    departure_range = 1, 2
+    out = Fila2:0.8; Fila3:0.2
+
+# Fila 2: G/G/2/5
+queue Fila2:
+    servers = 2
+    max_queue_size = 5
+    departure_range = 4, 6
+    out = EXIT:0.2; Fila1:0.3; Fila3:0.5
+
+# Fila 3: G/G/2/10
+queue Fila3:
+    servers = 2
+    max_queue_size = 10
+    departure_range = 5, 15
+    out = EXIT:0.3; Fila2:0.7
